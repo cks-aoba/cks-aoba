@@ -34,4 +34,3 @@
 <img src="./assets/showcase/pixel-scene.gif" width="80%" alt="像素动画场景">
 </p>
 
-<p align="center"><sub>像素动画场景 · 可作为独立游戏 / 视觉风格展示区</sub></p>
