@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="title desc">
+  <title id="title">3D Contribution City Placeholder</title>
+  <desc id="desc">Run the GitHub Actions workflow named GitHub-Profile-3D-Contrib once to generate the real 3D contribution city.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#dbe9f6"/>
+      <stop offset="100%" stop-color="#b8d7cd"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="340" rx="28" fill="url(#bg)"/>
+  <g fill="#6b8ea6" opacity="0.65">
+    <rect x="100" y="220" width="55" height="65" rx="8"/>
+    <rect x="168" y="180" width="55" height="105" rx="8"/>
+    <rect x="236" y="210" width="55" height="75" rx="8"/>
+    <rect x="304" y="150" width="55" height="135" rx="8"/>
+    <rect x="372" y="120" width="55" height="165" rx="8"/>
+    <rect x="440" y="170" width="55" height="115" rx="8"/>
+    <rect x="508" y="205" width="55" height="80" rx="8"/>
+    <rect x="576" y="160" width="55" height="125" rx="8"/>
+    <rect x="644" y="215" width="55" height="70" rx="8"/>
+  </g>
+  <text x="400" y="95" text-anchor="middle" fill="#355a75" font-size="28" font-family="Arial, Helvetica, sans-serif" font-weight="700">3D 立体贡献城市</text>
+  <text x="400" y="140" text-anchor="middle" fill="#355a75" font-size="18" font-family="Arial, Helvetica, sans-serif">首次上传后，请在 Actions 里手动运行一次 GitHub-Profile-3D-Contrib</text>
+  <text x="400" y="170" text-anchor="middle" fill="#355a75" font-size="18" font-family="Arial, Helvetica, sans-serif">生成成功后，这张占位图会被真实的 3D 贡献城市自动替换</text>
+  <text x="400" y="305" text-anchor="middle" fill="#355a75" font-size="16" font-family="Arial, Helvetica, sans-serif">profile-3d-contrib/profile-night-rainbow.svg</text>
+</svg>
