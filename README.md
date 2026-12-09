@@ -25,7 +25,6 @@
 </tr>
 </table>
 
-<p align="center"><sub>如果右侧还是占位图，上传后到 <b>Actions</b> 手动运行一次 <b>GitHub-Profile-3D-Contrib</b> 即可。</sub></p>
 
 <h2 align="center">Pixel Scene</h2>
 
