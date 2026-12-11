@@ -13,8 +13,6 @@
 <h2 align="center">Developer Overview</h2>
 
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=cks-aoba&layout=donut&langs_count=8&hide_border=true&bg_color=00000000&title_color=426781&text_color=5A6570&icon_color=E5A4B8" alt="编程语言分布" width="100%"><br>
-<sub><b>编程语言分布</b></sub>
 <br>
 <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D 立体贡献城市" width="100%"><br>
 <sub><b>3D 立体贡献城市</b></sub>
