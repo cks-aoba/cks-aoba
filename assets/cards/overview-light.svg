@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-label="GitHub overview"><title>GitHub overview</title>
+<rect x="1" y="1" width="998" height="298" rx="20" fill="#ffffff" stroke="#e9eaf0"/>
+<text x="30" y="42" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#27313d" >Overview</text>
+<text x="970" y="40" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#687480" text-anchor="end" letter-spacing="1.5">GITHUB / PUBLIC ACTIVITY</text>
+<text x="30" y="82" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#687480" >Repositories</text>
+<text x="30" y="121" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#27313d" >—</text>
+<path d="M244 65V125" stroke="#e9eaf0"/>
+<text x="272" y="82" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#687480" >Stars earned</text>
+<text x="272" y="121" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#27313d" >—</text>
+<path d="M486 65V125" stroke="#e9eaf0"/>
+<text x="514" y="82" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#687480" >Contributions · 1y</text>
+<text x="514" y="121" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#27313d" >—</text>
+<path d="M728 65V125" stroke="#e9eaf0"/>
+<text x="756" y="82" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#687480" >Pull requests · 1y</text>
+<text x="756" y="121" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#27313d" >—</text>
+<path d="M30 145H970" stroke="#e9eaf0"/>
+<text x="30" y="178" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#27313d" >Languages</text>
+<text x="970" y="178" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#687480" text-anchor="end">Owned public repositories · code bytes · no forks</text>
+<rect x="30" y="194" width="940" height="10" rx="5" fill="#edf0f4"/>
+<defs><clipPath id="bar"><rect x="30" y="194" width="940" height="10" rx="5"/></clipPath></defs>
+<text x="30" y="238" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#687480" >Language data will appear after the first refresh.</text>
+</svg>
