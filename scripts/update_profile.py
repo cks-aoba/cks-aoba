@@ -110,7 +110,14 @@ def project_card(data, images):
             out.append(f'<animateTransform attributeName="transform" type="translate" values="{";".join(values)}" keyTimes="{";".join(f"{v:.8f}" for v in times)}" dur="{n*4}s" repeatCount="indefinite"/>')
         for i,uri in enumerate(images+(images[:1] if n>1 else [])):
             x=i*step
-            out.append(f'<g transform="translate({x} 0)"><rect width="490" height="226" rx="10" fill="#151820" stroke="#5a515d"/><image width="490" height="226" preserveAspectRatio="xMidYMid meet" clip-path="url(#screen)" xlink:href="{uri}"/></g>')
+            out.append(
+                f'<g transform="translate({x} 0)">'
+                f'<image width="416" height="234" '
+                f'preserveAspectRatio="xMidYMid slice" '
+                f'clip-path="url(#screen)" '
+                f'xlink:href="{uri}"/>'
+                f'</g>'
+            )
         out.append('</g></g><rect x="958" y="28" width="22" height="226" fill="url(#fade)"/></g>')
         if n>1:
             for i in range(n):
