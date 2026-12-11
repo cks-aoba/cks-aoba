@@ -69,12 +69,14 @@ def overview(metrics, langs, dark=False):
     return '\n'.join(out+['</svg>'])
 
 def screenshots():
-    files=[p for p in (PROJECT/'screenshots').iterdir() if p.suffix.lower() in {'.png','.jpg','.jpeg','.webp'}]
+    files=[p for p in (PROJECT/'screenshots').glob('*') if p.is_file() and p.suffix.lower() in {'.png','.jpg','.jpeg','.webp'}]
     files.sort(key=lambda p:[(0,int(t)) if t.isdigit() else (1,t.lower()) for t in re.split(r'(\d+)',p.name)])
     result=[]
     for p in files[:8]:
         with Image.open(p) as im:
-            im=ImageOps.exif_transpose(im).convert('RGBA'); im.thumbnail((1400,900), Image.Resampling.LANCZOS)
+            im=ImageOps.exif_transpose(im).convert('RGBA')
+            # Crop to the exact viewport ratio before embedding: no SVG letterboxing.
+            im=ImageOps.fit(im, (1120,630), method=Image.Resampling.LANCZOS)
             buffer=io.BytesIO()
             if im.getchannel('A').getextrema()[0] < 255:
                 im.save(buffer,format='PNG',optimize=True); mime='png'
@@ -90,20 +92,19 @@ def project_card(data, images):
     for path in root.findall('{http://www.w3.org/2000/svg}path'):
         color={'ANAE':'#F0A89B','Studio':'#F4E9E8'}[path.attrib['id']]
         logo.append(f'<path d="{escape(path.attrib["d"],quote=True)}" fill="{color}" fill-rule="{path.attrib.get("fill-rule","nonzero")}"/>')
-    out=[svg_start(1000,300,'ANAE Studio — Agent-native programmable audio engine'),'''<defs>
+    out=[svg_start(1000,340,'ANAE Studio — Agent-native programmable audio engine'),'''<defs>
     <linearGradient id="bg"><stop stop-color="#30262d"/><stop offset="1" stop-color="#191d26"/></linearGradient>
     <radialGradient id="glow"><stop stop-color="#db8e85" stop-opacity=".22"/><stop offset="1" stop-color="#db8e85" stop-opacity="0"/></radialGradient>
-    <clipPath id="outer"><rect x="1" y="1" width="998" height="298" rx="22"/></clipPath>
-    <clipPath id="viewport" clipPathUnits="userSpaceOnUse"><rect x="482" y="26" width="416" height="234" rx="10"/></clipPath>
-    <clipPath id="screen" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="416" height="234" rx="10"/></clipPath>
-    </defs><rect x="1" y="1" width="998" height="298" rx="22" fill="url(#bg)" stroke="#49414a"/><g clip-path="url(#outer)"><ellipse cx="170" cy="50" rx="330" ry="250" fill="url(#glow)"/></g>''',txt(30,37,'OPEN SOURCE  /  01',12,'#C6A7A9',600,'letter-spacing="2"'),'<g transform="translate(30 58) scale(.237)">',*logo,'</g>',txt(30,164,'Agent-native programmable',18,'#F0E9EA',600),txt(30,187,'audio engine & sound design studio.',16,'#D0C5CC'),txt(30,218,'DSP  ·  SoundGraph  ·  AI Agent',13,'#D2A7A5')]
+    <clipPath id="outer"><rect x="0" y="0" width="420" height="315" rx="16"/></clipPath>
+    <clipPath id="viewport" clipPathUnits="userSpaceOnUse"><rect x="440" y="0" width="560" height="315" rx="10"/></clipPath>
+    </defs><rect x="0" y="0" width="420" height="315" rx="16" fill="url(#bg)"/><g clip-path="url(#outer)"><ellipse cx="170" cy="50" rx="330" ry="250" fill="url(#glow)"/></g>''',txt(30,37,'OPEN SOURCE  /  01',12,'#C6A7A9',600,'letter-spacing="2"'),'<g transform="translate(30 58) scale(.237)">',*logo,'</g>',txt(30,164,'Agent-native programmable',18,'#F0E9EA',600),txt(30,187,'audio engine & sound design studio.',16,'#D0C5CC'),txt(30,218,'DSP  ·  SoundGraph  ·  AI Agent',13,'#D2A7A5')]
     if data:
         meta=f'{data["stargazers_count"]:,} stars  ·  {data["forks_count"]:,} forks  ·  {data.get("language") or "Open source"}'
     else: meta='Open source · GitHub'
     out.append(txt(30,265,meta,13,'#D6CDD3'))
     if images:
-        n=len(images); step=428
-        out.append('<g clip-path="url(#viewport)"><g transform="translate(482 26)"><g>')
+        n=len(images); step=560
+        out.append('<g clip-path="url(#viewport)"><g transform="translate(440 0)"><g>')
         if n>1:
             # duplicated first frame for a seamless wrap; hold ~3s between slides
             values=['0 0']; times=[0.0]
@@ -112,15 +113,15 @@ def project_card(data, images):
             out.append(f'<animateTransform attributeName="transform" type="translate" values="{";".join(values)}" keyTimes="{";".join(f"{v:.8f}" for v in times)}" dur="{n*4}s" repeatCount="indefinite"/>')
         for i,uri in enumerate(images+(images[:1] if n>1 else [])):
             x=i*step
-            out.append(f'<g transform="translate({x} 0)"><image width="416" height="234" preserveAspectRatio="xMidYMid slice" clip-path="url(#screen)" xlink:href="{uri}"/></g>')
+            out.append(f'<g transform="translate({x} 0)"><image width="560" height="315" preserveAspectRatio="none" xlink:href="{uri}"/></g>')
         out.append('</g></g></g>')
         if n>1:
             for i in range(n):
-                x=400+290-(n-1)*8+i*16
-                out.append(f'<circle cx="{x}" cy="272" r="3.3" fill="#70636f"><animate attributeName="fill" values="{";".join(["#F0A89B" if j==i else "#70636f" for j in range(n)]+["#F0A89B" if i==0 else "#70636f"])}" keyTimes="{";".join(f"{j/n:.8f}" for j in range(n+1))}" calcMode="discrete" dur="{n*4}s" repeatCount="indefinite"/></circle>')
+                x=720-(n-1)*8+i*16
+                out.append(f'<circle cx="{x}" cy="330" r="3.3" fill="#70636f"><animate attributeName="fill" values="{";".join(["#F0A89B" if j==i else "#70636f" for j in range(n)]+["#F0A89B" if i==0 else "#70636f"])}" keyTimes="{";".join(f"{j/n:.8f}" for j in range(n+1))}" calcMode="discrete" dur="{n*4}s" repeatCount="indefinite"/></circle>')
     else:
         # No fabricated screenshots. Simple typography until real assets arrive.
-        out.extend(['<path d="M415 48V252" stroke="#53444e"/>',txt(460,112,'From sound synthesis',30,'#F1E6E8',600),txt(460,151,'to intelligent sound design.',30,'#F1E6E8',600),txt(460,210,'View project on GitHub',16,'#E7AC9F'),'<path d="M946 48h18v18m0-18-24 24" fill="none" stroke="#E7AC9F" stroke-width="2" stroke-linecap="round"/>'])
+        out.extend(['<rect x="440" y="0" width="560" height="315" rx="10" fill="#30262d"/>',txt(460,112,'From sound synthesis',30,'#F1E6E8',600),txt(460,151,'to intelligent sound design.',30,'#F1E6E8',600),txt(460,210,'View project on GitHub',16,'#E7AC9F'),'<path d="M946 48h18v18m0-18-24 24" fill="none" stroke="#E7AC9F" stroke-width="2" stroke-linecap="round"/>'])
     return '\n'.join(out+['</svg>'])
 
 def main():
