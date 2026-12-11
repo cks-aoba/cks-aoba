@@ -75,9 +75,12 @@ def screenshots():
     for p in files[:8]:
         with Image.open(p) as im:
             im=ImageOps.exif_transpose(im).convert('RGBA'); im.thumbnail((1400,900), Image.Resampling.LANCZOS)
-            bg=Image.new('RGB',im.size,'#181b22'); bg.paste(im,mask=im.getchannel('A'))
-            buffer=io.BytesIO(); bg.save(buffer,format='JPEG',quality=90,optimize=True)
-        result.append('data:image/jpeg;base64,'+base64.b64encode(buffer.getvalue()).decode())
+            buffer=io.BytesIO()
+            if im.getchannel('A').getextrema()[0] < 255:
+                im.save(buffer,format='PNG',optimize=True); mime='png'
+            else:
+                im.convert('RGB').save(buffer,format='JPEG',quality=90,optimize=True); mime='jpeg'
+        result.append('data:image/'+mime+';base64,'+base64.b64encode(buffer.getvalue()).decode())
     return result
 
 def project_card(data, images):
@@ -91,17 +94,16 @@ def project_card(data, images):
     <linearGradient id="bg"><stop stop-color="#30262d"/><stop offset="1" stop-color="#191d26"/></linearGradient>
     <radialGradient id="glow"><stop stop-color="#db8e85" stop-opacity=".22"/><stop offset="1" stop-color="#db8e85" stop-opacity="0"/></radialGradient>
     <clipPath id="outer"><rect x="1" y="1" width="998" height="298" rx="22"/></clipPath>
-    <clipPath id="viewport"><rect x="400" y="20" width="580" height="260" rx="14"/></clipPath>
-    <clipPath id="screen"><rect width="490" height="226" rx="10"/></clipPath>
-    <linearGradient id="fade"><stop stop-color="#201e27" stop-opacity="0"/><stop offset="1" stop-color="#201e27" stop-opacity=".9"/></linearGradient>
+    <clipPath id="viewport" clipPathUnits="userSpaceOnUse"><rect x="482" y="26" width="416" height="234" rx="10"/></clipPath>
+    <clipPath id="screen" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="416" height="234" rx="10"/></clipPath>
     </defs><rect x="1" y="1" width="998" height="298" rx="22" fill="url(#bg)" stroke="#49414a"/><g clip-path="url(#outer)"><ellipse cx="170" cy="50" rx="330" ry="250" fill="url(#glow)"/></g>''',txt(30,37,'OPEN SOURCE  /  01',12,'#C6A7A9',600,'letter-spacing="2"'),'<g transform="translate(30 58) scale(.237)">',*logo,'</g>',txt(30,164,'Agent-native programmable',18,'#F0E9EA',600),txt(30,187,'audio engine & sound design studio.',16,'#D0C5CC'),txt(30,218,'DSP  ·  SoundGraph  ·  AI Agent',13,'#D2A7A5')]
     if data:
         meta=f'{data["stargazers_count"]:,} stars  ·  {data["forks_count"]:,} forks  ·  {data.get("language") or "Open source"}'
     else: meta='Open source · GitHub'
     out.append(txt(30,265,meta,13,'#D6CDD3'))
     if images:
-        n=len(images); step=506
-        out.append('<g clip-path="url(#viewport)"><g transform="translate(400 28)"><g>')
+        n=len(images); step=428
+        out.append('<g clip-path="url(#viewport)"><g transform="translate(482 26)"><g>')
         if n>1:
             # duplicated first frame for a seamless wrap; hold ~3s between slides
             values=['0 0']; times=[0.0]
@@ -110,15 +112,8 @@ def project_card(data, images):
             out.append(f'<animateTransform attributeName="transform" type="translate" values="{";".join(values)}" keyTimes="{";".join(f"{v:.8f}" for v in times)}" dur="{n*4}s" repeatCount="indefinite"/>')
         for i,uri in enumerate(images+(images[:1] if n>1 else [])):
             x=i*step
-            out.append(
-                f'<g transform="translate({x} 0)">'
-                f'<image width="416" height="234" '
-                f'preserveAspectRatio="xMidYMid slice" '
-                f'clip-path="url(#screen)" '
-                f'xlink:href="{uri}"/>'
-                f'</g>'
-            )
-        out.append('</g></g><rect x="958" y="28" width="22" height="226" fill="url(#fade)"/></g>')
+            out.append(f'<g transform="translate({x} 0)"><image width="416" height="234" preserveAspectRatio="xMidYMid slice" clip-path="url(#screen)" xlink:href="{uri}"/></g>')
+        out.append('</g></g></g>')
         if n>1:
             for i in range(n):
                 x=400+290-(n-1)*8+i*16
