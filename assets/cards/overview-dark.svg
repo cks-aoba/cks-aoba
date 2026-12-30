@@ -9,7 +9,7 @@
 <text x="272" y="121" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#e6e8ed" >4</text>
 <path d="M486 65V125" stroke="#30343c"/>
 <text x="514" y="82" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#a4aab5" >Contributions · 1y</text>
-<text x="514" y="121" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#e6e8ed" >160</text>
+<text x="514" y="121" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#e6e8ed" >161</text>
 <path d="M728 65V125" stroke="#30343c"/>
 <text x="756" y="82" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#a4aab5" >Pull requests · 1y</text>
 <text x="756" y="121" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#e6e8ed" >9</text>
@@ -19,30 +19,30 @@
 <rect x="30" y="194" width="940" height="10" rx="5" fill="#323640"/>
 <defs><clipPath id="bar"><rect x="30" y="194" width="940" height="10" rx="5"/></clipPath></defs>
 <g clip-path="url(#bar)">
-<rect x="30.0000" y="194" width="374.2930" height="10" fill="#D991AC"/>
-<rect x="404.2930" y="194" width="358.2236" height="10" fill="#83B8AC"/>
-<rect x="762.5165" y="194" width="98.2753" height="10" fill="#8CAFD0"/>
-<rect x="860.7919" y="194" width="55.8308" height="10" fill="#D9B968"/>
-<rect x="916.6226" y="194" width="43.7491" height="10" fill="#A899CB"/>
-<rect x="960.3718" y="194" width="4.5705" height="10" fill="#E69A86"/>
-<rect x="964.9423" y="194" width="3.0843" height="10" fill="#A4ADB9"/>
-<rect x="968.0265" y="194" width="1.9735" height="10" fill="#C1C2C8"/>
+<rect x="30.0000" y="194" width="373.0528" height="10" fill="#D991AC"/>
+<rect x="403.0528" y="194" width="360.1512" height="10" fill="#83B8AC"/>
+<rect x="763.2040" y="194" width="97.9497" height="10" fill="#8CAFD0"/>
+<rect x="861.1537" y="194" width="55.6458" height="10" fill="#D9B968"/>
+<rect x="916.7995" y="194" width="43.6042" height="10" fill="#A899CB"/>
+<rect x="960.4037" y="194" width="4.5554" height="10" fill="#E69A86"/>
+<rect x="964.9590" y="194" width="3.0741" height="10" fill="#A4ADB9"/>
+<rect x="968.0331" y="194" width="1.9669" height="10" fill="#C1C2C8"/>
 </g>
 <circle cx="35" cy="230" r="5" fill="#D991AC"/>
 <text x="47" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#e6e8ed" >TypeScript</text>
-<text x="242" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">39.8%</text>
+<text x="242" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">39.7%</text>
 <circle cx="277" cy="230" r="5" fill="#83B8AC"/>
 <text x="289" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#e6e8ed" >Python</text>
-<text x="484" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">38.1%</text>
+<text x="484" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">38.3%</text>
 <circle cx="519" cy="230" r="5" fill="#8CAFD0"/>
 <text x="531" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#e6e8ed" >Vue</text>
-<text x="726" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">10.5%</text>
+<text x="726" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">10.4%</text>
 <circle cx="761" cy="230" r="5" fill="#D9B968"/>
 <text x="773" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#e6e8ed" >JavaScript</text>
 <text x="968" y="235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">5.9%</text>
 <circle cx="35" cy="259" r="5" fill="#A899CB"/>
 <text x="47" y="264" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#e6e8ed" >C++</text>
-<text x="242" y="264" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">4.7%</text>
+<text x="242" y="264" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">4.6%</text>
 <circle cx="277" cy="259" r="5" fill="#E69A86"/>
 <text x="289" y="264" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#e6e8ed" >CSS</text>
 <text x="484" y="264" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#a4aab5" text-anchor="end">0.5%</text>
